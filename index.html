@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website template with a dark navy design and light mode. Visitors browse tabs for about, experience, skills, projects, education and contact, and can use a small chat helper.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#070d1f;--card:#10182c;--line:#232d45;--text:#eef2fa;--muted:#9aa6bd;--blue:#3b86f7;--on:#061024}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f5f7fc;--card:#fff;--line:#d9dfec;--text:#111a2e;--muted:#56627a;--blue:#1d64d8;--on:#fff}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f7fc;--card:#fff;--line:#d9dfec;--text:#111a2e;--muted:#56627a;--blue:#1d64d8;--on:#fff}
+*{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{background:var(--bg);color:var(--text);font:16px/1.7 Geist,system-ui,sans-serif;padding-bottom:90px}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:11}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+.wrap{width:min(1310px,92%);margin:auto}
+header .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.brand{font-size:1.6rem;font-weight:700;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:28px;overflow-x:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav button.on{color:var(--blue)}
+.hero{text-align:center;padding:56px 0 28px}
+.avatar{width:160px;height:160px;border-radius:50%;background:linear-gradient(160deg,#5d6890,#2b3658);color:#fff;display:grid;place-items:center;margin:auto;font-size:3rem;font-weight:700;object-fit:cover}
+h1{font-size:clamp(2.4rem,6vw,3.7rem);line-height:1.2;margin-top:18px}
+.role{font-size:1.4rem;font-weight:600;font-style:italic}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:30px}
+.btn{border:1px solid var(--line);border-radius:9px;padding:8px 24px;background:var(--card)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.tabs{display:flex;overflow-x:auto;background:var(--card);border-radius:10px;padding:4px;margin-bottom:44px}
+.tabs button{flex:1;padding:8px 18px;color:var(--muted);border:1px solid transparent;border-radius:9px;font-weight:600}
+.tabs button.on{color:var(--text);background:var(--bg);border-color:var(--line)}
+section{background:var(--card);border-radius:14px;padding:32px;min-height:260px}
+h2{font-size:1.8rem;margin-bottom:24px}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item p,.sub{color:var(--muted)}
+.chat{position:fixed;right:18px;bottom:18px;padding-bottom:env(safe-area-inset-bottom,0px);z-index:13;text-align:right}
+.chat>button{background:var(--card);border:1px solid var(--blue);border-radius:14px;padding:10px 18px;box-shadow:0 0 22px #3b86f766}
+#box{width:min(300px,88vw);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;text-align:left}
+#box button{border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin:8px 6px 0 0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:1000px){header nav{display:none}section{padding:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#about"></a><nav></nav><button id="theme" aria-label="Switch light or dark mode">☀</button></div></header>
+<main class="wrap">
+<div class="hero">
+  <div class="avatar" id="photo"></div>
+  <h1></h1><div class="role"></div>
+  <div class="actions">
+    <a class="btn main" href="#contact">✉ Get in touch</a>
+    <button class="btn" id="cv" hidden>⤓ Download resume</button>
+    <a class="btn" href="#experience">💼 View experience</a>
+    <a class="btn" id="git" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+<div class="tabs"></div>
+<section aria-live="polite"><h2></h2><div id="content"></div></section>
+</main>
+<div class="chat"><div id="box" hidden><p id="answer">Hi! What would you like to know?</p><div id="qs"></div></div><button id="open">💬 Chat with me</button></div>
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+const me = {
+  name: "Abishekkumar Arumugam",
+  role: "AI Engineer",
+  photo: "",          // image link or data: URI
+  github: "https://github.com/Abishekkumar2220",
+  linkedin: "https://linkedin.com/in/abishek222",
+  email: "abishek.arumugam.uk@gmail.com",
+  about: "MSc Technology Management with Cyber Security student at BPP University, London, with a BSc in Information Technology and full stack development internship experience. Aspiring AI Engineer with a foundation in Python and Django, used to build a web application for pain assessment and therapy optimisation. Seeking an entry-level AI engineering role in the UK to apply my programming skills and grow in artificial intelligence and machine learning.",
+  // each entry: [title, description]
+  experience: [["Full Stack Developer Intern, Shiash Info Solutions Private Limited","December 2024 to February 2025. Completed an internship in full stack development."]],
+  skills: [["Programming and web","Python, Django, HTML, CSS"],["Areas of study","Information technology, technology management, cyber security"]],
+  projects: [["Data-Driven Solution for Pain Assessment, Therapy Optimisation and Effectiveness Analysis","Final year project. Developed a web application using Python and Django, with web pages built in HTML and CSS."]],
+  education: [["MSc Technology Management with Cyber Security (18 months)","BPP University, London. Expected 2027."],["BSc Information Technology","Arumugam Pillai Seethai Ammal College, Thiruppathur, Sivaganga District, Tamil Nadu, India"]]
+};
+// ==================================
+const $ = s => document.querySelector(s);
+const keys = ["about","experience","skills","projects","education","contact"];
+const label = k => k[0].toUpperCase() + k.slice(1);
+document.title = me.name + " | Portfolio";
+$(".brand").textContent = $("h1").textContent = me.name;
+$(".role").textContent = "(" + me.role + ")";
+const initials = me.name.split(" ").map(w => w[0]).join("").slice(0,2);
+if (me.photo) { const i = new Image(); i.src = me.photo; i.alt = me.name; i.className = "avatar"; $("#photo").replaceWith(i); }
+else $("#photo").textContent = initials;
+const resume = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIyMjIwMjcxMSswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIyMjIwMjcxMSswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoQWJpc2hla2t1bWFyIEFydW11Z2FtIFJlc3VtZSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTMwOQo+PgpzdHJlYW0KR2F0VTM5bG87UiZBQDcub1RAZ0kqODs7YUYnQS03NCNQLDQ+Qmslci4oNj5wLGhYXWlhZ3U1OXIzak82QCtKZyk7SC8zNWxMKFM8SV1sMEchUFVucFNkQnI1J1gkamsjVTttLCZCOS8ta2xdXzsoXVJgblMiNWBHLT84NXNhWVo5az5SOSw6LlBCKCtncG9kPkpaXjEmJ0MuLSpYSjdKOnB1PSYnRSc7SFMwUklFQ1VvUks/TGs7JTA2ck9aZSQuOVZcSXRQcV5jJXQ9c0hsXzQmTC4/NU9DRS5TcF5gQC1LQGxqNlBAQzNyQiJuI3A7LGMwY2hxU0FLQ2tpKSVfRkBJPzc8JjFZUSNOKjg0RzlIMnNwZ2VHcF5LTE1BI2Y9KkQ8PENjNFA6TihYQnRtdC9IKnU8STdGO2xkKFYiSlUual4mblxBV3JmWChrNTZBc0ZWXUNBYnEubT5WZz9OXmFvalNVI0hiQTw+NkBQU0xCWigqODtYIlZqdVRHW21WKFMrYDciPU89LUhiZD0kO1BNN3MoaS1JU0JEaiVlM1YvYUosRCpqZDJKYTViNTc2RnJqXjtzbF4iPlAuc3JHWTBlWVxaOWhhIT1rVDoxI0hSQyk8STU2Xj8uSVgrQzdTO29QXVpXIjFbaTFXPGwqKj1YZ1dgKlFLKGJoJypSb1htJS01MXJjQTAxNlNAI0U+VEBRalRFKGBjRXRdVVgpM2pSXjZnSUtpayNxQk01X1AzXUs2OF5NRCcvJiciLSEjVStWS0pMUlFCRlVNMmRRc2VXbm4xZUtyQVJRMlhCV111XURVMm9sZGdeJyhXW15hcTdlQytOJkt0OW8vVnF1RF1oaComZ3BXMV1cOU4+PTM3bVJcS3JYIjIzRGtNXz1pUltNQ3Real1MIT5xPCw9a2pFNFEpR1BNOWMlNTdOKlNuKWxeR1xeSmFELkxUSywtR11HLTxUPkpcUWszazxNQj5fPC9oVUwwMygmKmRdblxLaklgTSswaWtrSUdqSkJTXVIpUUtWWTcvUWVRXiEzXm5ddEonW19qNEZIQTwnWjlfbEAlNWRDQkZzPmVTTS5vVGdfbipxcF9pXUFIRSUvTVo+VzxbJUpoLzFUTkNHVmNoQVJJLDdaNitaJHE/W01daWVbbyQ8JllTZklIWnBJJFUjcmJPcCNBZm0qJy9fIUFnT2lSL20qX1kiSk5LI2VOcl89SD8vRWA2KGlVWV9hdVBAKk0kSiNoNilIbVNnWyZMRkdaI04uYyFsTXJjNENNWz1VNmgnJ09oVmZXLEYjciN0My9VWEMmLkY3c2k5MS1yZXJMLyMpWUpiZV8oJjA9PlxfRGxyYy1ATl5iZSlTdTwzZi5pcGE0XD1oWllgXFdsQFUqaF1gRj08bz1IQ2dkQTwmIio+OjsmLSRwcW1fPzc2JV83b2MrQkpNJz1tUjA+VF9jJTgvaUxXNjZMOGBdJjIhUkxncTJlazw8Mi9PKV9CPGxLWVteVVU6XUs5QChya2BSaWEoRUI4XyosajNrNW1OOCsnOE4iJTRGYkJoSj9yVz5FbmZcJUQoaEdNZ2ZQKFtkQGZSQjZdMElhVC9zMypCc0Y4LVdCI0lyYWxATVxmKzZeIUxddF0+LEM+K2JcTVZRbXFRSC0zVVhSVlcrKl1lNHE2Y1Jec2lDQ201LzQsWTxSQDgpVFxJVUtELWsnYlFEQlQtUz47NEAlMzUlc1snbTVKdVFeNjN+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjQgMDAwMDAgbiAKMDAwMDAwMDU5MiAwMDAwMCBuIAowMDAwMDAwODg3IDAwMDAwIG4gCjAwMDAwMDA5NDYgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MDUyNmRjN2JhZTI4MTJmMzY1Yjg0NTcxYTUzMWJlOGQ+PDA1MjZkYzdiYWUyODEyZjM2NWI4NDU3MWE1MzFiZThkPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoyMzQ2CiUlRU9GCg==";
+const file = "Abishekkumar_Arumugam_Resume.pdf";
+(async () => {
+  const hosted = !!window.claude;
+  const dl = hosted ? await window.claude.use("downloads") : null;
+  if (hosted && !dl) return;
+  $("#cv").hidden = false;
+  $("#cv").onclick = async () => {
+    if (dl) {
+      const bytes = Uint8Array.from(atob(resume), c => c.charCodeAt(0));
+      try { await dl.save({filename: file, data: new Blob([bytes], {type: "application/pdf"})}); } catch {}
+    } else {
+      const a = document.createElement("a");
+      a.href = "data:application/pdf;base64," + resume; a.download = file; a.click();
+    }
+  };
+})();
+if (me.github) $("#git").href = me.github; else { $("#git").href = me.linkedin; $("#git").textContent = "LinkedIn"; }
+const items = list => list.map(([t,d]) => `<div class="item"><h3>${t}</h3><p>${d}</p></div>`).join("");
+function show(k) {
+  if (!keys.includes(k)) k = "about";
+  $("h2").textContent = k === "about" ? "🎓 About me" : label(k);
+  $("#content").innerHTML = k === "about" ? `<p>${me.about}</p>`
+    : k === "contact" ? `<p>Email me at <a class="sub" href="mailto:${me.email}">${me.email}</a></p><p>London, UK</p><p><a class="sub" href="${me.linkedin}" target="_blank" rel="noopener">linkedin.com/in/abishek222</a></p>`
+    : items(me[k]);
+  document.querySelectorAll("[data-k]").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+}
+for (const bar of [$("nav"), $(".tabs")]) for (const k of keys) {
+  const b = document.createElement("button");
+  b.textContent = label(k); b.dataset.k = k;
+  b.onclick = () => { location.hash = k; };
+  bar.append(b);
+}
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+$("#theme").onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+$("#open").onclick = () => { $("#box").hidden = !$("#box").hidden; };
+for (const [q,a] of [["Skills?", me.skills.map(s => s[1]).join(", ")],["Projects?", me.projects.map(p => p[0]).join(", ")],["Contact?", me.email]]) {
+  const b = document.createElement("button");
+  b.textContent = q; b.onclick = () => { $("#answer").textContent = a; };
+  $("#qs").append(b);
+}
+</script>
+</body>
+</html>
